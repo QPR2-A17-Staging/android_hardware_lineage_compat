@@ -8,6 +8,7 @@
 #include <gui/Surface.h>
 #include <new>
 #include <stdint.h>
+#include <vector>
 
 using android::IGraphicBufferProducer;
 using android::Surface;
@@ -23,4 +24,12 @@ _ZN7android7SurfaceC1ERKNS_2spINS_22IGraphicBufferProducerEEEbRKNS1_INS_7IBinder
         void* thisptr, const sp<IGraphicBufferProducer>& bufferProducer, bool controlledByApp,
         const sp<android::IBinder>& surfaceControlHandle) {
     return new (thisptr) Surface(bufferProducer, controlledByApp, surfaceControlHandle);
+}
+
+extern "C" void
+_ZN7android18BnProducerListener18onBuffersDiscardedERKNSt3__16vectorIiNS1_9allocatorIiEEEE(
+        void*, const std::vector<int>&) {}
+
+extern "C" int _ZN7android30pushBlankBuffersToNativeWindowEP13ANativeWindow(void*) {
+    return 0;
 }
